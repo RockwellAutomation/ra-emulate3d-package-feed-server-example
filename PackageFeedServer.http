@@ -1,0 +1,8 @@
+@PackageFeedServer_HostAddress = http://localhost:5228
+
+# PackageFeedController endpoints
+
+GET {{PackageFeedServer_HostAddress}}/packagefeed/
+# Accept: application/json
+
+###
