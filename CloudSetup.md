@@ -30,6 +30,6 @@ Steps to reproduce:
 		- select "Web application" application type
 		- enter name
 		- add redirect uris
-			- https://localhost:5001/signin-google
-			- https://localhost:<other port>/signin-google
+			- `https://localhost:5001/signin-google`
+			- `https://localhost:<other port>/signin-google`
 		- copy ClientID and Client secret to relevant fields in appsettings.json
