@@ -127,13 +127,13 @@ When running in development mode, navigate to:
 
 ### Basic Authentication Flow
 
-1. Navigate to `/api/v1/PackageFeed/LoginPage` to access the login page
+1. Navigate to `/PackageFeed/api/v1/LoginPage` to access the login page
 2. Enter your username and password
 3. Upon successful authentication, a cookie will be set for subsequent requests
 
 ### OAuth Authentication Flow
 
-1. Get the authentication URL: `GET /api/v1/PackageFeed/GetAuthUrl?provider=google`
+1. Get the authentication URL: `GET /PackageFeed/api/v1/GetAuthUrl?provider=google`
 2. Navigate to the returned URL in a browser
 3. Complete the OAuth flow with your chosen provider
 4. Authentication cookie will be set automatically
@@ -143,7 +143,7 @@ When running in development mode, navigate to:
 Create additional users by calling:
 
 ```http
-POST /api/v1/PackageFeed/CreateUser
+POST /PackageFeed/api/v1/CreateUser
 Content-Type: application/json
 
 {
@@ -160,21 +160,21 @@ All endpoints require authentication unless specified as `[AllowAnonymous]`.
 
 ### Authentication Endpoints
 
-- `GET /api/v1/PackageFeed/GetAuthUrl` - Get authentication URL
-- `GET /api/v1/PackageFeed/Login` - Initiate OAuth login
-- `GET /api/v1/PackageFeed/LoginCallback` - OAuth callback
-- `GET /api/v1/PackageFeed/LoginPage` - Basic auth login page
-- `POST /api/v1/PackageFeed/BasicLogin` - Basic authentication login
-- `POST /api/v1/PackageFeed/CreateUser` - Create new user (Basic auth only)
-- `GET /api/v1/PackageFeed/CheckAuthorisation` - Check if authenticated
+- `GET /PackageFeed/api/v1/GetAuthUrl` - Get authentication URL
+- `GET /PackageFeed/api/v1/Login` - Initiate OAuth login
+- `GET /PackageFeed/api/v1/LoginCallback` - OAuth callback
+- `GET /PackageFeed/api/v1/LoginPage` - Basic auth login page
+- `POST /PackageFeed/api/v1/BasicLogin` - Basic authentication login
+- `POST /PackageFeed/api/v1/CreateUser` - Create new user (Basic auth only)
+- `GET /PackageFeed/api/v1/CheckAuthorisation` - Check if authenticated
 
 ### Package Management Endpoints
 
-- `GET /api/v1/PackageFeed/GetAll` - Get all packages and versions
-- `GET /api/v1/PackageFeed/GetVersions?name={packageName}` - Get all versions of a package
-- `GET /api/v1/PackageFeed/Get?name={packageName}&version={version}&resource={resource}` - Get package or resource
-- `GET /api/v1/PackageFeed/GetResourceUri?name={packageName}&version={version}&resource={resource}` - Get resource URL
-- `POST /api/v1/PackageFeed/Upload` - Upload a new package
+- `GET /PackageFeed/api/v1/GetAll` - Get all packages and versions
+- `GET /PackageFeed/api/v1/GetVersions?name={packageName}` - Get all versions of a package
+- `GET /PackageFeed/api/v1/Get?name={packageName}&version={version}&resource={resource}` - Get package or resource
+- `GET /PackageFeed/api/v1/GetResourceUri?name={packageName}&version={version}&resource={resource}` - Get resource URL
+- `POST /PackageFeed/api/v1/Upload` - Upload a new package
 
 ### Example Requests
 
