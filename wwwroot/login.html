@@ -156,7 +156,7 @@
             loginButton.textContent = 'Signing in...';
             
             try {
-                const response = await fetch('/api/PackageFeed/BasicLogin', {
+                const response = await fetch('/PackageFeed/api/v1/BasicLogin', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -166,7 +166,7 @@
                 });
                 
                 if (response.ok) {
-                    const callbackUrl = response.headers.get('Location') || '/api/PackageFeed/LoginCallback';
+                    const callbackUrl = response.headers.get('Location') || '/PackageFeed/api/v1/LoginCallback';
                     window.location.href = callbackUrl;
                 } else {
                     const errorText = await response.text();
