@@ -106,11 +106,6 @@ namespace PackageFeedServer.Packages {
         /// </summary>
         public Dictionary<string, string>? ExtraData { get; set; } = null;
 
-        ///// <summary>
-        ///// See <see cref="PackageVersion.AdoptableTypes"/>
-        ///// </summary>
-        //public IEnumerable<TypeAdoptionPattern> AdoptableTypes { get; set; }
-
         /// <summary>
         /// See <see cref="PackageVersion.Install"/>
         /// </summary>
