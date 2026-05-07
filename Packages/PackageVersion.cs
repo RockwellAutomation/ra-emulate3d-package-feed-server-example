@@ -1,4 +1,4 @@
-﻿//==============================================================================  
+//==============================================================================  
 /// MIT License  
 ///  
 /// Copyright (c) 2023 Rockwell Automation, Inc.  
@@ -27,6 +27,7 @@ using System.ComponentModel;
 using System.Text.Json.Serialization;
 
 namespace PackageFeedServer.Packages {
+
     public class PackageVersion {
         /// <summary>
         /// See <see cref="PackageVersion.Name"/>
@@ -73,7 +74,7 @@ namespace PackageFeedServer.Packages {
         /// <summary>
         /// See <see cref="PackageVersion.Dependencies"/>
         /// </summary>
-        public IEnumerable<string> Dependencies { get; set; } = [];
+        public IEnumerable<DependencyVersion> Dependencies { get; set; } = [];
 
         /// <summary>
         /// See <see cref="PackageVersion.Type"/>
@@ -106,6 +107,11 @@ namespace PackageFeedServer.Packages {
         /// </summary>
         public Dictionary<string, string>? ExtraData { get; set; } = null;
 
+        ///// <summary>
+        ///// See <see cref="PackageVersion.AdoptableTypes"/>
+        ///// </summary>
+        //public IEnumerable<TypeAdoptionPattern> AdoptableTypes { get; set; }
+
         /// <summary>
         /// See <see cref="PackageVersion.Install"/>
         /// </summary>
@@ -121,6 +127,22 @@ namespace PackageFeedServer.Packages {
         /// </summary>
         public Dictionary<string, object>? Properties { get; set; }
     }
+    
+    /// <summary>
+    /// Represents a dependency with a name and version.
+    /// </summary>
+    public class DependencyVersion {
+        /// <summary>
+        /// The name of the dependency package.
+        /// </summary>
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The version of the dependency package.
+        /// </summary>
+        public string Version { get; set; } = string.Empty;
+    }
+    
 
     /// <summary>
     /// The possible types for a package. Each package target will support a subset of these types.
